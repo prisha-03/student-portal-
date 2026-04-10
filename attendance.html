@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - College Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .info-item {
+            margin: 10px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 14px;
+        }
+        .info-value {
+            color: #333;
+            font-size: 16px;
+        }
+        .overall-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .subjects-container {
+            margin-top: 30px;
+        }
+        .subject-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .subject-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .subject-code {
+            color: #666;
+            font-size: 14px;
+        }
+        .attendance-percent {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .percent-100 { color: #4CAF50; }
+        .percent-high { color: #8BC34A; }
+        .percent-medium { color: #FFC107; }
+        .percent-low { color: #FF5722; }
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .fill-100 { background: linear-gradient(90deg, #4CAF50, #45a049); }
+        .fill-high { background: linear-gradient(90deg, #8BC34A, #7CB342); }
+        .fill-medium { background: linear-gradient(90deg, #FFC107, #FFB300); }
+        .fill-low { background: linear-gradient(90deg, #FF5722, #F4511E); }
+        .attendance-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .detail-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .detail-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-excellent { background: #4CAF50; color: white; }
+        .badge-good { background: #8BC34A; color: white; }
+        .badge-warning { background: #FFC107; color: #333; }
+        .badge-danger { background: #FF5722; color: white; }
+        .back-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Attendance Dashboard</h1>
+            <p>Academic Year 2024-25 | Semester V</p>
+        </div>
+
+        <div class="student-info">
+            <div class="info-item">
+                <div class="info-label">Student Name</div>
+                <div class="info-value">Rajesh Kumar</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Roll Number</div>
+                <div class="info-value">CSE-2021-145</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Branch</div>
+                <div class="info-value">Computer Science Engineering</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Section</div>
+                <div class="info-value">A</div>
+            </div>
+        </div>
+
+        <div class="overall-stats">
+            <div class="stat-card">
+                <div class="stat-label">Overall Attendance</div>
+                <div class="stat-number">92%</div>
+                <div class="stat-label">Excellent Standing</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Classes Attended</div>
+                <div class="stat-number">368</div>
+                <div class="stat-label">Out of 400 Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Classes Missed</div>
+                <div class="stat-number">32</div>
+                <div class="stat-label">Medical Leave: 12</div>
+            </div>
+        </div>
+
+        <div class="subjects-container">
+            <h2 style="color: #333; margin-bottom: 20px;">📚 Subject-wise Attendance</h2>
+
+            <!-- Subject 1 -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Data Structures & Algorithms</div>
+                        <div class="subject-code">CSE301 | Prof. Dr. Sharma</div>
+                    </div>
+                    <div>
+                        <span class="attendance-percent percent-100">100%</span>
+                        <span class="status-badge badge-excellent">EXCELLENT</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill fill-100" style="width: 100%">100% Perfect Attendance</div>
+                </div>
+                <div class="attendance-details">
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Held</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Attended</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">0</div>
+                        <div class="detail-label">Classes Missed</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Hours/Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 2 -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Database Management Systems</div>
+                        <div class="subject-code">CSE302 | Prof. Gupta</div>
+                    </div>
+                    <div>
+                        <span class="attendance-percent percent-high">95%</span>
+                        <span class="status-badge badge-excellent">EXCELLENT</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill fill-high" style="width: 95%">95%</div>
+                </div>
+                <div class="attendance-details">
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Held</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">76</div>
+                        <div class="detail-label">Classes Attended</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Classes Missed</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Hours/Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 3 -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Operating Systems</div>
+                        <div class="subject-code">CSE303 | Prof. Verma</div>
+                    </div>
+                    <div>
+                        <span class="attendance-percent percent-high">90%</span>
+                        <span class="status-badge badge-good">GOOD</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill fill-high" style="width: 90%">90%</div>
+                </div>
+                <div class="attendance-details">
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Held</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">72</div>
+                        <div class="detail-label">Classes Attended</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">8</div>
+                        <div class="detail-label">Classes Missed</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Hours/Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 4 -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Computer Networks</div>
+                        <div class="subject-code">CSE304 | Prof. Malhotra</div>
+                    </div>
+                    <div>
+                        <span class="attendance-percent percent-high">88%</span>
+                        <span class="status-badge badge-good">GOOD</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill fill-high" style="width: 88%">88%</div>
+                </div>
+                <div class="attendance-details">
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Held</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">70</div>
+                        <div class="detail-label">Classes Attended</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">10</div>
+                        <div class="detail-label">Classes Missed</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Hours/Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 5 -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Software Engineering</div>
+                        <div class="subject-code">CSE305 | Prof. Dr. Singh</div>
+                    </div>
+                    <div>
+                        <span class="attendance-percent percent-high">87.5%</span>
+                        <span class="status-badge badge-good">GOOD</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill fill-high" style="width: 87.5%">87.5%</div>
+                </div>
+                <div class="attendance-details">
+                    <div class="detail-box">
+                        <div class="detail-number">80</div>
+                        <div class="detail-label">Classes Held</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">70</div>
+                        <div class="detail-label">Classes Attended</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">10</div>
+                        <div class="detail-label">Classes Missed</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number">4</div>
+                        <div class="detail-label">Hours/Week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <p style="color: #666; margin-bottom: 10px;">💡 Note: Minimum 75% attendance required to appear in semester exams</p>
+            <p style="color: #4CAF50; font-weight: bold;">✓ You are eligible for all exams</p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="javascript:window.close();" class="back-btn">← Back to Portal</a>
+        </div>
+    </div>
+</body>
+</html>
